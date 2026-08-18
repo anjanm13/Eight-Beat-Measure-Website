@@ -12,6 +12,8 @@ export interface AlumniEntry {
   voicePart: string;
   years: number;
   highlight?: string;
+  /** Footnote markers from 8beat.org/alumni — see FOOTNOTES in @/data/alumni */
+  footnotes?: number[];
 }
 
 export interface Album {
