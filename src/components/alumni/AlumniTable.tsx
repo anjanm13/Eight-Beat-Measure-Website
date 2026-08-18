@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ChevronUp, ChevronDown } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
 import { FOOTNOTES } from "@/data/alumni";
 import { cn } from "@/lib/utils";
 import type { AlumniEntry } from "@/types";
@@ -59,9 +58,6 @@ export function AlumniTable({ alumni }: AlumniTableProps) {
               <ColHeader label="Name" col="name" />
               <ColHeader label="Voice Part" col="voicePart" />
               <ColHeader label="Years" col="years" />
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                Note
-              </th>
             </tr>
           </thead>
           <tbody>
@@ -76,31 +72,22 @@ export function AlumniTable({ alumni }: AlumniTableProps) {
               >
                 <td className="px-4 py-3 font-medium text-text-primary whitespace-nowrap">
                   {entry.name}
+                  {entry.footnotes?.map((n) => (
+                    <sup
+                      key={n}
+                      title={FOOTNOTES[n]}
+                      className="ml-0.5 text-accent font-semibold text-[0.7rem] cursor-help"
+                    >
+                      [{n}]
+                      <span className="sr-only"> {FOOTNOTES[n]}</span>
+                    </sup>
+                  ))}
                 </td>
                 <td className="px-4 py-3 text-text-secondary whitespace-nowrap">
                   {entry.voicePart}
                 </td>
                 <td className="px-4 py-3 text-text-secondary whitespace-nowrap">
                   {entry.years} {entry.years === 1 ? "yr" : "yrs"}
-                </td>
-                <td className="px-4 py-3">
-                  {entry.footnotes?.length || entry.highlight ? (
-                    <span className="flex items-center gap-2">
-                      {entry.footnotes?.map((n) => (
-                        <sup
-                          key={n}
-                          title={FOOTNOTES[n]}
-                          className="text-accent font-semibold text-[0.7rem] leading-none cursor-help"
-                        >
-                          [{n}]
-                          <span className="sr-only"> {FOOTNOTES[n]}</span>
-                        </sup>
-                      ))}
-                      {entry.highlight && <Badge>{entry.highlight}</Badge>}
-                    </span>
-                  ) : (
-                    <span className="text-border-color text-xs">—</span>
-                  )}
                 </td>
               </tr>
             ))}
