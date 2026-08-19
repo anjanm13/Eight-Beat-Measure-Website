@@ -45,8 +45,8 @@ export default function AlumniPage() {
               <p className="text-text-secondary text-xs uppercase tracking-widest">Years</p>
             </div>
             <div>
-              <p className="text-3xl font-black text-text-primary tabular-nums">4</p>
-              <p className="text-text-secondary text-xs uppercase tracking-widest">Voice Parts</p>
+              <p className="text-3xl font-black text-text-primary tabular-nums">8</p>
+              <p className="text-text-secondary text-xs uppercase tracking-widest">Beats</p>
             </div>
           </div>
         </div>
