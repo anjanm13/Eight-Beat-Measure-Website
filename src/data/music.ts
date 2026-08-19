@@ -2,6 +2,30 @@ import type { Album } from "@/types";
 
 export const albums: Album[] = [
   {
+    id: "boogie-wonderland",
+    title: "Boogie Wonderland",
+    year: 2026,
+    description:
+      "A summer 2026 single featuring Eight Beat Measure's take on the Earth, Wind & Fire classic. High energy, tight harmonies, and pure fun.",
+    coverImageUrl: "/albums/boogie-wonderland.jpg",
+    appleMusicUrl:
+      "https://music.apple.com/us/album/boogie-wonderland-single/6778168747",
+    spotifyUrl: "https://open.spotify.com/album/2u2CGGmQuMeVbmZEijI4Tc",
+    tracks: ["Boogie Wonderland"],
+  },
+  {
+    id: "come-back-for-me",
+    title: "Come Back for Me",
+    year: 2026,
+    description:
+      "A 2026 single released ahead of Echoes. A smooth, emotional track that quickly became a fan favorite — and a centerpiece of the full album.",
+    coverImageUrl: "/albums/come-back-for-me.jpg",
+    appleMusicUrl:
+      "https://music.apple.com/us/album/come-back-for-me-single/1872845112",
+    spotifyUrl: "https://open.spotify.com/album/5T700vE9Tpo8nZEOpZ02rD",
+    tracks: ["Come Back for Me"],
+  },
+  {
     id: "echoes",
     title: "Echoes",
     year: 2026,
@@ -20,30 +44,6 @@ export const albums: Album[] = [
       "Blood Upon the Snow",
       "Maneater",
     ],
-  },
-  {
-    id: "come-back-for-me",
-    title: "Come Back for Me",
-    year: 2026,
-    description:
-      "A 2026 single released ahead of Echoes. A smooth, emotional track that quickly became a fan favorite — and a centerpiece of the full album.",
-    coverImageUrl: "/albums/come-back-for-me.jpg",
-    appleMusicUrl:
-      "https://music.apple.com/us/album/come-back-for-me-single/1872845112",
-    spotifyUrl: "https://open.spotify.com/album/5T700vE9Tpo8nZEOpZ02rD",
-    tracks: ["Come Back for Me"],
-  },
-  {
-    id: "boogie-wonderland",
-    title: "Boogie Wonderland",
-    year: 2026,
-    description:
-      "A summer 2026 single featuring Eight Beat Measure's take on the Earth, Wind & Fire classic. High energy, tight harmonies, and pure fun.",
-    coverImageUrl: "/albums/boogie-wonderland.jpg",
-    appleMusicUrl:
-      "https://music.apple.com/us/album/boogie-wonderland-single/6778168747",
-    spotifyUrl: "https://open.spotify.com/album/2u2CGGmQuMeVbmZEijI4Tc",
-    tracks: ["Boogie Wonderland"],
   },
   {
     id: "identity",
