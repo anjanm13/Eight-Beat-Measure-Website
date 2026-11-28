@@ -1,62 +1,89 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Reveal } from "@/components/ui/Reveal";
 
-export function LegacySection() {
+interface LegacySectionProps {
+  imageUrl?: string;
+  imagePosition?: string;
+}
+
+const HIGHLIGHTS = [
+  { label: "Founded", value: "1987" },
+  { label: "Voicing", value: "TTBB" },
+  { label: "Stage", value: "ICCA & Campus" },
+];
+
+export function LegacySection({
+  imageUrl = "/photos/group-bow-hires.png",
+  imagePosition = "50% 50%",
+}: LegacySectionProps) {
   return (
-    <section className="py-24 px-4 sm:px-6 border-b border-border-color overflow-hidden">
+    <section className="py-24 sm:py-28 px-4 sm:px-6 border-b border-border-color">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-          {/* Left — copy */}
-          <FadeIn>
-            <h2
-              className="text-4xl sm:text-5xl font-black text-text-primary leading-[1.05] mb-8"
-              style={{ letterSpacing: "-0.02em" }}
-            >
-              Our Story<br />
-              <span className="font-display italic text-accent">Through the years</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Narrative */}
+          <FadeIn className="lg:col-span-7">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent mb-3">
+              Our Story
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-text-primary leading-[1.06]">
+              Nearly four decades of{" "}
+              <span className="font-display italic font-normal text-text-primary/90">
+                singing together.
+              </span>
             </h2>
-            <p className="text-text-secondary text-base leading-relaxed mb-6">
-              Eight Beat Measure started in 1987 as the RIT Men&apos;s Octet — a faculty-led extension of the RIT Singers. Over time, the group evolved, grew past eight members, and took on a new name. The music changed. The people changed. The commitment to singing together didn&apos;t.
-            </p>
-            <p className="text-text-secondary text-base leading-relaxed mb-10">
-              We compete in ICCA regionals, record studio releases, perform at our annual Meltdown and Chill Beats concerts, and keep showing up every semester. We are almost certainly the group on campus that still gets this excited about a key change.
-            </p>
-            <Button href="/members" variant="outline">
-              Meet the Group
-            </Button>
+
+            <div className="mt-7 space-y-5 text-text-secondary text-base leading-relaxed max-w-xl">
+              <p>
+                Eight Beat Measure began in 1987 as the RIT Men&apos;s Octet—a faculty-led extension of the RIT Singers. As the ensemble grew past eight voices and took on a new name, the repertoire evolved from barbershop standards to contemporary pop, R&amp;B, and rock.
+              </p>
+              <p>
+                Today we compete in ICCA regionals, cut studio records, and headline our annual Meltdown and Chill Beats concerts at Rochester Institute of Technology. The faces change every semester; the craft doesn&apos;t.
+              </p>
+            </div>
+
+            {/* Grounded factual rail */}
+            <dl className="mt-9 pt-7 border-t border-border-color grid grid-cols-3 gap-6 max-w-lg">
+              {HIGHLIGHTS.map((item) => (
+                <div key={item.label}>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-text-secondary">
+                    {item.label}
+                  </dt>
+                  <dd className="mt-1 text-lg sm:text-xl font-semibold text-text-primary tabular-nums">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-9">
+              <Button href="/members" variant="outline">
+                Meet the Current Roster
+                <ArrowRight size={14} />
+              </Button>
+            </div>
           </FadeIn>
 
-          {/* Right — real group photo with editorial framing */}
-          <Reveal>
-            <div className="relative">
-              {/* Catalog label above photo — music-industry aesthetic */}
-              <div className="relative aspect-[4/5] rounded-sm overflow-hidden bg-surface border border-border-color film-grain">
+          {/* Editorial framed portrait with clean caption underneath */}
+          <FadeIn delay={80} className="lg:col-span-5">
+            <figure>
+              <div className="relative aspect-[4/5] rounded-sm overflow-hidden bg-surface border border-border-color">
                 <Image
-                  src="/photos/group-bow-hires.png"
-                  alt="Eight Beat Measure group photo"
+                  src={imageUrl}
+                  alt="Eight Beat Measure ensemble bow on stage"
                   fill
                   className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  style={{ objectPosition: imagePosition }}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
                 />
-                {/* Bottom gradient for caption */}
-                <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/85 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between">
-                  <div>
-                    <p className="text-text-primary text-sm font-semibold">
-                      Eight Beat Measure
-                    </p>
-                    <p className="text-text-secondary text-xs uppercase tracking-widest">
-                      Rochester Institute of Technology
-                    </p>
-                  </div>
-                </div>
               </div>
-            </div>
-          </Reveal>
-
+              <figcaption className="mt-3 flex items-center justify-between text-xs text-text-secondary">
+                <span>Eight Beat Measure</span>
+                <span className="font-mono text-[11px]">Rochester, NY</span>
+              </figcaption>
+            </figure>
+          </FadeIn>
         </div>
       </div>
     </section>

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { StreamingLinks } from "./StreamingLinks";
-import { Reveal } from "@/components/ui/Reveal";
 import { FadeIn } from "@/components/ui/FadeIn";
 import type { Album } from "@/types";
 import { cn } from "@/lib/utils";
@@ -10,76 +9,97 @@ interface AlbumCardProps {
   reversed?: boolean;
 }
 
-// https://open.spotify.com/album/{id} → https://open.spotify.com/embed/album/{id}
 function getSpotifyEmbedUrl(spotifyUrl?: string): string | null {
   if (!spotifyUrl) return null;
-  return spotifyUrl.replace("open.spotify.com/album/", "open.spotify.com/embed/album/");
+  return spotifyUrl.replace(
+    "open.spotify.com/album/",
+    "open.spotify.com/embed/album/"
+  );
 }
 
 export function AlbumCard({ album, reversed = false }: AlbumCardProps) {
   const embedUrl = getSpotifyEmbedUrl(album.spotifyUrl);
+  const twoColTracks = album.tracks.length >= 7;
 
   return (
-    <div
+    <article
+      id={album.id}
       className={cn(
-        "grid grid-cols-1 md:grid-cols-2 gap-8 py-12 border-b border-border-color items-start",
+        "scroll-mt-24 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 py-12 border-b border-border-color items-start",
         reversed && "md:[&>*:first-child]:order-last"
       )}
     >
-      {/* Album cover with clip-path reveal */}
-      <div className="flex flex-col gap-4">
-        <Reveal className="max-w-sm mx-auto w-full">
-          <div className="relative aspect-square bg-surface rounded overflow-hidden">
-            <Image
-              src={album.coverImageUrl}
-              alt={album.title}
-              fill
-              className="object-cover"
-            />
-          </div>
-        </Reveal>
+      {/* Album cover + Spotify preview */}
+      <div className="md:col-span-5 flex flex-col gap-4 max-w-sm md:max-w-none w-full mx-auto">
+        <div className="relative aspect-square bg-surface rounded-sm overflow-hidden border border-border-color">
+          <Image
+            src={album.coverImageUrl}
+            alt={album.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 40vw"
+            className="object-cover"
+          />
+        </div>
 
-        {/* Spotify embed player — 30s previews for every track */}
         {embedUrl && (
-          <div className="max-w-sm mx-auto w-full">
-            <iframe
-              title={`${album.title} on Spotify`}
-              src={embedUrl}
-              width="100%"
-              height="152"
-              frameBorder="0"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-              style={{ borderRadius: "12px" }}
-            />
-          </div>
+          <iframe
+            title={`${album.title} on Spotify`}
+            src={embedUrl}
+            width="100%"
+            height="152"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            className="rounded-md border border-border-color bg-surface"
+          />
         )}
       </div>
 
-      <FadeIn>
-        <p className="text-accent text-xs font-semibold uppercase tracking-widest mb-2">
-          {album.year}
-        </p>
-        <h3 className="text-2xl font-bold text-text-primary mb-3">{album.title}</h3>
-        <p className="text-text-secondary text-sm leading-relaxed mb-5">
-          {album.description}
-        </p>
+      {/* Liner notes */}
+      <FadeIn className="md:col-span-7">
+        <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-text-secondary mb-2.5">
+          {album.year && <span className="text-accent tabular-nums">{album.year}</span>}
+          {album.year && album.tracks.length > 0 && <span>·</span>}
+          {album.tracks.length > 0 && (
+            <span>
+              {album.tracks.length}{" "}
+              {album.tracks.length === 1 ? "Track" : "Tracks"}
+            </span>
+          )}
+        </div>
+
+        <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-text-primary">
+          {album.title}
+        </h3>
+
+        {album.description && (
+          <p className="mt-3 text-text-secondary text-sm sm:text-base leading-relaxed">
+            {album.description}
+          </p>
+        )}
 
         {album.tracks.length > 0 && (
-          <div className="mb-5">
-            <p className="text-text-secondary text-xs uppercase tracking-wider mb-2">
+          <div className="mt-6 pt-5 border-t border-border-color">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-text-secondary mb-3">
               Tracklist
             </p>
-            <ul className="space-y-1">
+            <ol
+              className={cn(
+                "grid gap-y-1.5 gap-x-8",
+                twoColTracks ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
+              )}
+            >
               {album.tracks.map((track, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-text-secondary">
-                  <span className="text-accent/60 font-mono text-xs mt-0.5 w-4 shrink-0">
+                <li
+                  key={`${album.id}-track-${i}`}
+                  className="flex items-baseline gap-3 text-sm text-text-secondary"
+                >
+                  <span className="text-text-secondary/50 font-mono text-xs tabular-nums w-5 shrink-0">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  {track}
+                  <span className="text-text-primary/90">{track}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         )}
 
@@ -89,6 +109,6 @@ export function AlbumCard({ album, reversed = false }: AlbumCardProps) {
           youtubeUrl={album.youtubeUrl}
         />
       </FadeIn>
-    </div>
+    </article>
   );
 }

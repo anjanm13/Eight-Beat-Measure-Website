@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { SoundWave } from "@/components/ui/SoundWave";
 import { FadeIn } from "@/components/ui/FadeIn";
 import type { Member } from "@/types";
 
@@ -7,18 +6,8 @@ interface VoicePartRosterProps {
   members: Member[];
 }
 
-// TTBB — the four voice parts of a men's a cappella group, high-to-low
 const VOICE_PARTS = ["Tenor I", "Tenor II", "Baritone", "Bass"] as const;
 
-// Short-hand tag shown in the corner of each card
-const VOICE_TAG: Record<string, string> = {
-  "Tenor I": "T1",
-  "Tenor II": "T2",
-  Baritone: "BAR",
-  Bass: "BAS",
-};
-
-// Rough pitch labels — a nice bit of music-nerd flavor
 const VOICE_RANGE: Record<string, string> = {
   "Tenor I": "C4 – C5",
   "Tenor II": "A3 – A4",
@@ -26,84 +15,73 @@ const VOICE_RANGE: Record<string, string> = {
   Bass: "E2 – E4",
 };
 
-function MemberTile({ member, index }: { member: Member; index: number }) {
+function MemberTile({ member }: { member: Member }) {
+  const showStatusBadge = Boolean(
+    member.status && member.status.trim().toLowerCase() !== "active"
+  );
+
   return (
-    <div className="group relative overflow-hidden bg-surface rounded-sm">
-      <div
-        className="relative aspect-[3/4] overflow-hidden"
-        style={{ animation: `memberReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) ${index * 60}ms both` }}
-      >
+    <article className="group flex flex-col">
+      <div className="relative aspect-[3/4] rounded-sm overflow-hidden bg-surface border border-border-color">
         <Image
           src={member.imageUrl}
           alt={member.name}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-cover transition-transform duration-[900ms] group-hover:scale-[1.04]"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          style={{ objectPosition: member.imagePosition || "50% 25%" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
-        {/* Corner catalog number */}
-        <div className="absolute top-2 left-2 text-[10px] font-mono text-white/60 tabular-nums">
-          {String(index + 1).padStart(2, "0")}
-        </div>
-        {/* Voice-part tag */}
-        <div className="absolute top-2 right-2 text-[10px] font-mono text-accent border border-accent/60 px-1.5 py-0.5 rounded-sm">
-          {VOICE_TAG[member.voicePart] ?? member.voicePart}
-        </div>
+        {showStatusBadge && (
+          <span className="absolute top-2.5 left-2.5 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-background/85 backdrop-blur-xs text-accent border border-accent/40">
+            {member.status}
+          </span>
+        )}
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 p-4">
-        <p className="text-text-primary font-semibold text-sm leading-tight">{member.name}</p>
+      <div className="mt-3">
+        <h3 className="text-sm font-medium text-text-primary leading-snug">
+          {member.name}
+        </h3>
         {member.role && (
-          <p className="text-text-secondary text-[11px] mt-1 uppercase tracking-widest">
+          <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-text-secondary">
             {member.role}
           </p>
         )}
       </div>
-    </div>
+    </article>
   );
 }
 
 export function VoicePartRoster({ members }: VoicePartRosterProps) {
-  let globalIndex = 0;
+  const groups = VOICE_PARTS.map((part) => ({
+    part,
+    members: members.filter((m) => m.voicePart === part),
+  })).filter((g) => g.members.length > 0);
 
   return (
-    <div className="space-y-16">
-      {VOICE_PARTS.map((part) => {
-        const partMembers = members.filter((m) => m.voicePart === part);
-        if (partMembers.length === 0) return null;
-
-        return (
-          <FadeIn key={part}>
-            <div>
-              {/* Section header — music-score aesthetic */}
-              <div className="flex items-baseline gap-4 mb-6 pb-3 border-b border-border-color">
-                <div className="flex items-center gap-3">
-                  <SoundWave bars={3} height={14} color="var(--accent)" />
-                  <h2
-                    className="text-2xl sm:text-3xl font-black text-text-primary"
-                    style={{ letterSpacing: "-0.02em" }}
-                  >
-                    {part}
-                  </h2>
-                </div>
-                <p className="text-text-secondary text-[11px] font-mono uppercase tracking-widest tabular-nums">
-                  {VOICE_RANGE[part]} · {partMembers.length} {partMembers.length === 1 ? "voice" : "voices"}
-                </p>
-              </div>
-
-              {/* Member grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-                {partMembers.map((member) => {
-                  const tile = <MemberTile key={member.id} member={member} index={globalIndex} />;
-                  globalIndex += 1;
-                  return tile;
-                })}
-              </div>
+    <div className="space-y-20">
+      {groups.map(({ part, members: partMembers }) => (
+        <FadeIn key={part}>
+          <section>
+            <div className="flex flex-wrap items-baseline justify-between gap-3 mb-8 pb-4 border-b border-border-color">
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-text-primary">
+                {part}
+              </h2>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-text-secondary tabular-nums">
+                {VOICE_RANGE[part]} · {partMembers.length}{" "}
+                {partMembers.length === 1 ? "voice" : "voices"}
+              </p>
             </div>
-          </FadeIn>
-        );
-      })}
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-9">
+              {partMembers.map((member) => (
+                <MemberTile key={member.id} member={member} />
+              ))}
+            </div>
+          </section>
+        </FadeIn>
+      ))}
     </div>
   );
 }

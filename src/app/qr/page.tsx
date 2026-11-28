@@ -1,41 +1,28 @@
+import { QrGenerator } from "@/components/qr/QrGenerator";
+
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "QR Generator · Eight Beat Measure",
 };
 
 export default function QRPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="max-w-sm w-full">
-        <h1 className="text-2xl font-bold text-text-primary mb-2">QR Generator</h1>
-        <p className="text-text-secondary text-sm mb-8">
-          Generate a QR code for any URL — useful for flyers, programs, and event signage.
+    <div className="min-h-screen pt-28 sm:pt-32 pb-20 px-4 sm:px-6">
+      <div className="max-w-4xl mx-auto">
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent mb-3">
+          Flyers &amp; Signage
         </p>
-
-        <div className="space-y-4">
-          <div>
-            <label className="block text-text-secondary text-xs mb-1.5 uppercase tracking-wide">
-              URL
-            </label>
-            <input
-              type="url"
-              placeholder="https://eightbeatmeasure.com"
-              className="w-full bg-surface border border-border-color rounded px-3 py-2.5 text-text-primary text-sm placeholder:text-text-secondary/50 focus:outline-none focus:border-accent transition-colors"
-              readOnly
-            />
-          </div>
-
-          {/* Placeholder QR */}
-          <div className="aspect-square bg-surface border border-border-color rounded flex items-center justify-center">
-            <p className="text-text-secondary text-sm">QR code appears here</p>
-          </div>
-
-          <button
-            disabled
-            className="w-full py-2.5 rounded bg-accent/30 text-text-secondary text-sm cursor-not-allowed"
-          >
-            Generate (coming soon)
-          </button>
-        </div>
+        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-text-primary leading-tight mb-3">
+          QR{" "}
+          <span className="font-display italic font-normal text-accent">
+            Generator
+          </span>
+        </h1>
+        <p className="text-text-secondary text-sm sm:text-base mb-10 max-w-xl">
+          Generate high-resolution QR codes for concert flyers, audition posters, programs, and album signage.
+        </p>
+        <QrGenerator />
       </div>
     </div>
   );
